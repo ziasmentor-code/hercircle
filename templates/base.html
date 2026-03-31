@@ -1,0 +1,23 @@
+# Create base.html
+@"
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HerCircle</title>
+</head>
+<body>
+    <h1>🌺 HerCircle API</h1>
+    {% block content %}{% endblock %}
+</body>
+</html>
+"@ | Out-File -FilePath templates\base.html -Encoding UTF8
+
+# Create index.html
+@"
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome to HerCircle Backend API</h2>
+<p>API is running at: <a href="/api/">/api/</a></p>
+<p>Admin panel: <a href="/admin/">/admin/</a></p>
+{% endblock %}
+"@ | Out-File -FilePath templates\index.html -Encoding UTF8
